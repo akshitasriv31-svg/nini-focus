@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NiniFocus</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -20,248 +19,80 @@
   --green:#d9f0df;
   --border:#f1dce6;
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--ink);
-  font-family:Arial,sans-serif;
-}
-
-header {
-  background:var(--light);
-  padding:22px;
-  text-align:center;
-}
-
-header h1 {
-  margin:0;
-  color:var(--dark);
-  font-size:30px;
-}
-
-header p { margin:7px 0 0; }
-
-nav {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:9px;
-  padding:15px;
-  background:white;
-  position:sticky;
-  top:0;
-  z-index:5;
-  box-shadow:0 2px 8px #00000008;
-}
-
-button {
-  background:var(--pink);
-  color:var(--ink);
-  border:none;
-  border-radius:10px;
-  padding:11px 16px;
-  cursor:pointer;
-  font-weight:bold;
-}
-
-button:hover { opacity:.85; }
-
-button.active {
-  background:var(--dark);
-  color:white;
-}
-
-button.secondary {
-  background:#f3e9ef;
-}
-
-button.danger {
-  background:#f9d5d5;
-}
-
-main {
-  max-width:850px;
-  margin:25px auto;
-  padding:0 17px 40px;
-}
-
-.card {
-  background:white;
-  border:1px solid var(--border);
-  border-radius:17px;
-  padding:20px;
-  margin-bottom:17px;
-  box-shadow:0 3px 12px #a63e700b;
-}
-
-h2 { color:var(--dark); margin-top:0; }
-
-h3 { margin-top:0; }
-
-input,select,textarea {
-  width:100%;
-  padding:12px;
-  margin:7px 0 13px;
-  border:1px solid #e9cfdb;
-  border-radius:9px;
-  font-family:Arial;
-  background:#fffafd;
-  color:var(--ink);
-}
-
-textarea { resize:vertical; }
-
-label {
-  font-size:13px;
-  font-weight:bold;
-}
-
-.form-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-}
-
-.task {
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:12px;
-  margin:10px 0;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  align-items:flex-start;
-}
-
-.task.done { opacity:.55; }
-
-.task.done .task-title {
-  text-decoration:line-through;
-}
-
-.task-info { flex:1; min-width:0; }
-
-.task-title { font-weight:bold; }
-
-.small {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:7px;
-}
-
-.tag {
-  display:inline-block;
-  background:var(--light);
-  color:var(--dark);
-  border-radius:20px;
-  padding:4px 9px;
-  font-size:11px;
-  margin:5px 3px 0 0;
-}
-
-.task-actions {
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-}
-
-.task-actions button {
-  padding:7px 10px;
-  font-size:12px;
-}
-
-.timer {
-  font-size:65px;
-  font-weight:bold;
-  text-align:center;
-  color:var(--dark);
-  margin:20px 0;
-}
-
-.timer-buttons {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:9px;
-}
-
-.stat-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-}
-
-.stat {
-  background:var(--light);
-  border-radius:12px;
-  padding:16px;
-  text-align:center;
-}
-
-.stat strong {
-  display:block;
-  font-size:25px;
-  color:var(--dark);
-}
-
-.empty {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-}
-
-.hidden { display:none !important; }
-
-#message {
-  text-align:center;
-  padding:10px;
-  color:var(--dark);
-  font-size:13px;
-}
-
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header {background:var(--light);padding:22px;text-align:center}
+header h1 {margin:0;color:var(--dark);font-size:30px}
+header p {margin:7px 0 0}
+nav {display:flex;justify-content:center;flex-wrap:wrap;gap:9px;padding:15px;background:white;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #00000008}
+button {background:var(--pink);color:var(--ink);border:0;border-radius:10px;padding:11px 16px;cursor:pointer;font-weight:bold}
+button:hover {opacity:.85}
+button:disabled {opacity:.5;cursor:not-allowed}
+button.active {background:var(--dark);color:white}
+button.secondary {background:#f3e9ef}
+button.danger {background:#f9d5d5}
+button.success {background:#d9f0df}
+main {max-width:850px;margin:25px auto;padding:0 17px 40px}
+.card {background:white;border:1px solid var(--border);border-radius:17px;padding:20px;margin-bottom:17px;box-shadow:0 3px 12px #a63e700b}
+h2 {color:var(--dark);margin-top:0}
+h3 {margin-top:0}
+input,select,textarea {width:100%;padding:12px;margin:7px 0 13px;border:1px solid #e9cfdb;border-radius:9px;font-family:Arial;background:#fffafd;color:var(--ink)}
+textarea {resize:vertical}
+label {font-size:13px;font-weight:bold}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task {padding:14px;border:1px solid var(--border);border-radius:12px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.task.done {opacity:.55}
+.task.done .task-title {text-decoration:line-through}
+.task-info {flex:1;min-width:0;overflow-wrap:anywhere}
+.task-title {font-weight:bold}
+.small {font-size:12px;color:var(--muted);margin-top:7px}
+.tag {display:inline-block;background:var(--light);color:var(--dark);border-radius:20px;padding:4px 9px;font-size:11px;margin:5px 3px 0 0}
+.task-actions {display:flex;flex-wrap:wrap;gap:5px}
+.task-actions button {padding:7px 10px;font-size:12px}
+.timer {font-size:65px;font-weight:bold;text-align:center;color:var(--dark);margin:20px 0}
+.timer-buttons {display:flex;justify-content:center;flex-wrap:wrap;gap:9px}
+.stat-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat {background:var(--light);border-radius:12px;padding:16px;text-align:center}
+.stat strong {display:block;font-size:25px;color:var(--dark)}
+.empty {text-align:center;padding:25px;color:var(--muted)}
+.hidden {display:none!important}
+#message {text-align:center;padding:10px;color:var(--dark);font-size:13px;min-height:10px}
+.bar-row {display:grid;grid-template-columns:75px 1fr 45px;gap:8px;align-items:center;margin:10px 0;font-size:12px}
+.bar-track {height:13px;background:var(--light);border-radius:10px;overflow:hidden}
+.bar-fill {height:100%;background:var(--dark);border-radius:10px}
+.muted {color:var(--muted)}
 @media(max-width:550px) {
-  .form-grid { grid-template-columns:1fr; }
-  .stat-grid { grid-template-columns:1fr 1fr; }
-  .timer { font-size:48px; }
-  .task { flex-direction:column; }
+  .form-grid {grid-template-columns:1fr}
+  .stat-grid {grid-template-columns:1fr 1fr}
+  .timer {font-size:48px}
+  .task {flex-direction:column}
+  .task-actions {width:100%}
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <h1>🌸 NiniFocus</h1>
   <p>Your little space to focus, plan and grow.</p>
 </header>
 
-<div id="message"></div>
-
-<!-- AUTHENTICATION -->
+<div id="message" role="status" aria-live="polite"></div>
 
 <main id="authScreen">
   <div class="card">
     <h2>Welcome to NiniFocus 💗</h2>
     <p>Create an account or log in to access your personal workspace.</p>
-
     <label>Email</label>
-    <input id="email" type="email" placeholder="Your email">
-
+    <input id="email" type="email" placeholder="Your email" autocomplete="email">
     <label>Password</label>
-    <input id="password" type="password" placeholder="Password">
-
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password">
     <button onclick="signUp()">Create Account</button>
     <button onclick="signIn()">Log In</button>
   </div>
 </main>
 
-<!-- APPLICATION -->
-
 <div id="appScreen" class="hidden">
-
 <nav>
   <button class="active" onclick="showPage('dashboard',this)">My Day</button>
   <button onclick="showPage('tasks',this)">Tasks</button>
@@ -272,254 +103,209 @@ label {
 </nav>
 
 <main>
-
-<!-- DASHBOARD -->
-
 <section id="dashboard" class="page">
-
   <div class="card">
     <h2>My Day ☀️</h2>
     <p id="welcomeText">Welcome back!</p>
-
     <div class="stat-grid">
-      <div class="stat">
-        <strong id="totalTasks">0</strong>
-        <span>Tasks</span>
-      </div>
-      <div class="stat">
-        <strong id="completedTasks">0</strong>
-        <span>Completed</span>
-      </div>
-      <div class="stat">
-        <strong id="focusMinutes">0</strong>
-        <span>Focus minutes</span>
-      </div>
+      <div class="stat"><strong id="totalTasks">0</strong><span>Tasks</span></div>
+      <div class="stat"><strong id="completedTasks">0</strong><span>Completed</span></div>
+      <div class="stat"><strong id="focusMinutes">0</strong><span>Focus minutes</span></div>
     </div>
   </div>
-
   <div class="card">
     <h2>Today's Tasks</h2>
     <div id="todayTasks"></div>
     <button onclick="showPage('tasks')">+ Add a task</button>
   </div>
-
   <div class="card">
     <h2>A little reminder 🌷</h2>
     <p>Progress doesn't have to be perfect. Just start with one small step.</p>
   </div>
-
 </section>
 
-<!-- TASKS -->
-
 <section id="tasks" class="page hidden">
-
   <div class="card">
     <h2>Task Manager ✨</h2>
-
+    <label>Task title</label>
     <input id="taskTitle" placeholder="What do you need to do?">
-
-    <textarea id="taskDescription" rows="2"
-    placeholder="Add a description (optional)"></textarea>
-
+    <label>Description</label>
+    <textarea id="taskDescription" rows="2" placeholder="Add a description (optional)"></textarea>
     <div class="form-grid">
-
       <div>
         <label>Priority</label>
         <select id="taskPriority">
-          <option value="Low">Low</option>
-          <option value="Medium" selected>Medium</option>
-          <option value="High">High</option>
+          <option value="1">Low</option>
+          <option value="2" selected>Medium</option>
+          <option value="3">High</option>
         </select>
       </div>
-
       <div>
         <label>Deadline</label>
         <input id="taskDate" type="date">
       </div>
-
     </div>
-
     <label>Break it into a first step</label>
     <input id="taskStep" placeholder="What's the smallest first step?">
-
     <button onclick="addTask()">Add Task +</button>
   </div>
-
   <div class="card">
     <h2>Your Tasks</h2>
-
     <select id="taskFilter" onchange="renderTasks()">
       <option value="all">All tasks</option>
       <option value="pending">Pending</option>
       <option value="completed">Completed</option>
       <option value="High">High priority</option>
     </select>
-
     <div id="taskList"></div>
   </div>
-
 </section>
 
-<!-- FOCUS ROOM -->
-
 <section id="focus" class="page hidden">
-
   <div class="card">
     <h2>Focus Room ⏳</h2>
     <p>Choose a session length and concentrate on one task.</p>
-
     <label>Select a task</label>
-    <select id="focusTask">
-      <option value="">General focus session</option>
-    </select>
-
+    <select id="focusTask"><option value="">General focus session</option></select>
     <div class="timer" id="timer">25:00</div>
-
     <div class="timer-buttons">
       <button onclick="setTimer(15)">15 min</button>
       <button onclick="setTimer(25)">25 min</button>
       <button onclick="setTimer(45)">45 min</button>
       <button onclick="setTimer(60)">60 min</button>
     </div>
-
     <br>
-
     <div class="timer-buttons">
       <button onclick="startTimer()">Start</button>
       <button class="secondary" onclick="pauseTimer()">Pause</button>
-      <button class="secondary" onclick="resetTimer()">Reset</button>
+      <button class="secondary" onclick="resetTimer()">Finish / Reset</button>
     </div>
-
     <p id="timerStatus" style="text-align:center">Ready when you are! 🌸</p>
+    <p class="small">If you finish or reset a started session early, the time you've focused will still be recorded as an incomplete session.</p>
   </div>
-
 </section>
 
-<!-- DISTRACTIONS -->
-
 <section id="distractions" class="page hidden">
-
   <div class="card">
     <h2>Distraction Parking Lot 🅿️</h2>
     <p>Write down anything distracting you. You can come back to it later.</p>
-
-    <textarea id="distractionInput" rows="3"
-    placeholder="I need to remember..."></textarea>
-
+    <textarea id="distractionInput" rows="3" placeholder="I need to remember..."></textarea>
     <button onclick="addDistraction()">Park this thought</button>
   </div>
-
   <div class="card">
     <h2>Parked Thoughts</h2>
     <div id="distractionList"></div>
   </div>
-
 </section>
 
-<!-- DATA SCIENCE -->
-
 <section id="insights" class="page hidden">
-
   <div class="card">
     <h2>Your Focus Analytics 📊</h2>
-
     <p>Insights calculated from your recorded NiniFocus activity.</p>
-
     <div class="stat-grid">
-
-      <div class="stat">
-        <strong id="analyticsSessions">0</strong>
-        <span>Sessions</span>
-      </div>
-
-      <div class="stat">
-        <strong id="analyticsMinutes">0</strong>
-        <span>Minutes focused</span>
-      </div>
-
-      <div class="stat">
-        <strong id="completionRate">0%</strong>
-        <span>Task completion</span>
-      </div>
-
+      <div class="stat"><strong id="analyticsSessions">0</strong><span>Sessions</span></div>
+      <div class="stat"><strong id="analyticsMinutes">0</strong><span>Minutes focused</span></div>
+      <div class="stat"><strong id="completionRate">0%</strong><span>Task completion</span></div>
     </div>
   </div>
-
   <div class="card">
     <h3>Focus Patterns</h3>
     <p id="averageSession">Average session: 0 minutes</p>
     <p id="bestSession">Longest recorded session: 0 minutes</p>
     <p id="priorityInsight">Complete some tasks to see your patterns.</p>
+    <h3>Focus over the last 7 days</h3>
+    <div id="focusChart"></div>
   </div>
-
   <div class="card">
     <h3>Personalized Suggestions 💡</h3>
     <div id="suggestions"></div>
   </div>
-
   <div class="card">
     <h3>About the Data Science Component</h3>
     <p>NiniFocus uses recorded activity to identify patterns in focus duration, task completion and productivity.</p>
     <p>These patterns can help generate personalized suggestions. They are observations about app usage, not medical or diagnostic assessments.</p>
   </div>
-
 </section>
-
 </main>
 </div>
 
 <script>
-
-// ======================================
+// ==========================================
 // 1. SUPABASE CONFIGURATION
-// ======================================
+// ==========================================
 
 const SUPABASE_URL = "https://pvnvlquqjbgxepixyclg.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
 
-const SUPABASE_KEY = "sb_publishable_Kxc-2kBURzImyeBjdPXHHw_btf0S4qW";
+if (!window.supabase) {
+  document.getElementById("message").textContent =
+    "Supabase library did not load. Check your internet connection and refresh.";
+}
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
 
 let currentUser = null;
 let tasks = [];
 let distractions = [];
 let sessions = [];
+let loadingData = false;
 
-// ======================================
-// 2. GENERAL HELPERS
-// ======================================
+// ==========================================
+// 2. HELPERS
+// ==========================================
 
 function message(text) {
-  document.getElementById("message").textContent = text;
-
-  setTimeout(() => {
-    document.getElementById("message").textContent = "";
-  }, 4000);
+  const el = document.getElementById("message");
+  el.textContent = text;
+  clearTimeout(message.timeout);
+  message.timeout = setTimeout(() => el.textContent = "", 5000);
 }
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[char]);
 }
 
 function today() {
-  return new Date().toLocaleDateString("en-CA");
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth()+1).padStart(2,"0");
+  const day = String(d.getDate()).padStart(2,"0");
+  return `${year}-${month}-${day}`;
 }
 
-// ======================================
+function priorityName(value) {
+  return ({1:"Low",2:"Medium",3:"High"})[Number(value)] || "Medium";
+}
+
+function formatDate(value) {
+  if (!value) return "";
+  const date = new Date(value + "T00:00:00");
+  return date.toLocaleDateString();
+}
+
+function formatDuration(seconds) {
+  const mins = Math.floor(Number(seconds || 0)/60);
+  return mins + " min";
+}
+
+function requireLogin() {
+  if (!currentUser) {
+    message("Please log in first.");
+    return false;
+  }
+  return true;
+}
+
+// ==========================================
 // 3. AUTHENTICATION
-// ======================================
+// ==========================================
 
 async function signUp() {
+  if (!db) return message("Supabase has not loaded.");
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
@@ -527,14 +313,10 @@ async function signUp() {
     return message("Enter a valid email and a password of at least 6 characters.");
   }
 
-  const {data,error} = await db.auth.signUp({
-    email,
-    password
-  });
-
+  const {data,error} = await db.auth.signUp({email,password});
   if (error) return message(error.message);
 
-  if (data.session) {
+  if (data.session && data.user) {
     currentUser = data.user;
     await initializeApp();
   } else {
@@ -543,14 +325,13 @@ async function signUp() {
 }
 
 async function signIn() {
+  if (!db) return message("Supabase has not loaded.");
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  const {data,error} = await db.auth.signInWithPassword({
-    email,
-    password
-  });
+  if (!email || !password) return message("Enter your email and password.");
 
+  const {data,error} = await db.auth.signInWithPassword({email,password});
   if (error) return message(error.message);
 
   currentUser = data.user;
@@ -558,27 +339,34 @@ async function signIn() {
 }
 
 async function signOut() {
-  await db.auth.signOut();
+  if (timerRunning || elapsedSeconds > 0) {
+    const shouldLeave = confirm("Your current focus session will be saved as incomplete. Log out?");
+    if (!shouldLeave) return;
+    await saveCurrentSession(false);
+    clearTimerState();
+  }
+
+  const {error} = await db.auth.signOut();
+  if (error) return message(error.message);
+
   currentUser = null;
   tasks = [];
   distractions = [];
   sessions = [];
-
   document.getElementById("appScreen").classList.add("hidden");
   document.getElementById("authScreen").classList.remove("hidden");
-
   message("You have logged out.");
 }
 
-// ======================================
-// 4. INITIALIZE APP
-// ======================================
+// ==========================================
+// 4. INITIALIZE AND LOAD DATA
+// ==========================================
 
 async function initializeApp() {
+  if (!currentUser) return;
 
   document.getElementById("authScreen").classList.add("hidden");
   document.getElementById("appScreen").classList.remove("hidden");
-
   document.getElementById("welcomeText").textContent =
     "Welcome back, " + (currentUser.email || "Focus Friend") + " 🌸";
 
@@ -586,257 +374,213 @@ async function initializeApp() {
 }
 
 async function loadData() {
+  if (!requireLogin() || loadingData) return;
+  loadingData = true;
 
-  const [taskResult,distractionResult,sessionResult] =
-    await Promise.all([
-
-      db.from("tasks")
-        .select("*")
-        .order("created_at",{ascending:false}),
-
-      db.from("distractions")
-        .select("*")
-        .order("created_at",{ascending:false}),
-
-      db.from("focus_sessions")
-        .select("*")
-        .order("started_at",{ascending:false})
-
+  try {
+    const [taskResult,distractionResult,sessionResult] = await Promise.all([
+      db.from("tasks").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
+      db.from("distractions").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}),
+      db.from("focus_sessions").select("*").eq("user_id",currentUser.id).order("started_at",{ascending:false})
     ]);
 
-  if (taskResult.error) {
-    message("Tasks: " + taskResult.error.message);
-    return;
+    if (taskResult.error) throw new Error("Tasks: " + taskResult.error.message);
+    if (distractionResult.error) throw new Error("Distractions: " + distractionResult.error.message);
+    if (sessionResult.error) throw new Error("Sessions: " + sessionResult.error.message);
+
+    tasks = taskResult.data || [];
+    distractions = distractionResult.data || [];
+    sessions = sessionResult.data || [];
+    renderAll();
+  } catch (error) {
+    message(error.message || "Could not load your data.");
+  } finally {
+    loadingData = false;
   }
-
-  if (distractionResult.error) {
-    message("Distractions: " + distractionResult.error.message);
-    return;
-  }
-
-  if (sessionResult.error) {
-    message("Sessions: " + sessionResult.error.message);
-    return;
-  }
-
-  tasks = taskResult.data || [];
-  distractions = distractionResult.data || [];
-  sessions = sessionResult.data || [];
-
-  renderAll();
 }
 
-// ======================================
+// ==========================================
 // 5. TASK MANAGEMENT
-// ======================================
+// ==========================================
 
 async function addTask() {
+  if (!requireLogin()) return;
 
   const title = document.getElementById("taskTitle").value.trim();
-
   if (!title) return message("Please enter a task name.");
 
   const task = {
     user_id:currentUser.id,
     title,
-    description:document.getElementById("taskDescription").value,
-    priority:document.getElementById("taskPriority").value,
-    due_date:document.getElementById("taskDate").value || null,
-    first_step:document.getElementById("taskStep").value,
-    completed:false
+    description:document.getElementById("taskDescription").value.trim() || null,
+    priority:Number(document.getElementById("taskPriority").value),
+    deadline:document.getElementById("taskDate").value || null,
+    first_step:document.getElementById("taskStep").value.trim() || null
   };
 
   const {error} = await db.from("tasks").insert(task);
-
-  if (error) return message(error.message);
+  if (error) return message("Could not add task: " + error.message);
 
   document.getElementById("taskTitle").value = "";
   document.getElementById("taskDescription").value = "";
   document.getElementById("taskDate").value = "";
   document.getElementById("taskStep").value = "";
+  document.getElementById("taskPriority").value = "2";
 
   message("Task added successfully! 🌸");
   await loadData();
 }
 
-async function toggleTask(id,completed) {
+async function toggleTask(id,isDone) {
+  if (!requireLogin()) return;
 
+  const newDone = !isDone;
   const {error} = await db.from("tasks")
-    .update({completed:!completed})
-    .eq("id",id);
+    .update({
+      is_done:newDone,
+      completed_at:newDone ? new Date().toISOString() : null
+    })
+    .eq("id",id)
+    .eq("user_id",currentUser.id);
 
-  if (error) return message(error.message);
-
+  if (error) return message("Could not update task: " + error.message);
   await loadData();
 }
 
 async function deleteTask(id) {
-
+  if (!requireLogin()) return;
   if (!confirm("Delete this task?")) return;
 
   const {error} = await db.from("tasks")
-    .delete()
-    .eq("id",id);
+    .delete().eq("id",id).eq("user_id",currentUser.id);
 
-  if (error) return message(error.message);
-
-  await loadData();
+  if (error) return message("Could not delete task: " + error.message);
   message("Task deleted.");
+  await loadData();
 }
 
 async function editTask(id) {
-
+  if (!requireLogin()) return;
   const task = tasks.find(t => t.id === id);
   if (!task) return;
 
   const title = prompt("Edit task title:",task.title);
-  if (title === null || !title.trim()) return;
+  if (title === null) return;
+  if (!title.trim()) return message("Task title cannot be empty.");
 
-  const {error} = await db.from("tasks")
-    .update({title:title.trim()})
-    .eq("id",id);
+  const description = prompt("Edit description:",task.description || "");
+  if (description === null) return;
 
-  if (error) return message(error.message);
+  const firstStep = prompt("Edit first step:",task.first_step || "");
+  if (firstStep === null) return;
 
+  const deadline = prompt("Edit deadline (YYYY-MM-DD). Leave blank for none:",task.deadline || "");
+  if (deadline === null) return;
+  if (deadline && !/^\d{4}-\d{2}-\d{2}$/.test(deadline)) {
+    return message("Please enter the deadline in YYYY-MM-DD format.");
+  }
+
+  const priorityInput = prompt("Priority: 1 = Low, 2 = Medium, 3 = High",String(task.priority));
+  if (priorityInput === null) return;
+  const priority = Number(priorityInput);
+  if (![1,2,3].includes(priority)) return message("Priority must be 1, 2 or 3.");
+
+  const {error} = await db.from("tasks").update({
+    title:title.trim(),
+    description:description.trim() || null,
+    first_step:firstStep.trim() || null,
+    deadline:deadline || null,
+    priority
+  }).eq("id",id).eq("user_id",currentUser.id);
+
+  if (error) return message("Could not edit task: " + error.message);
+  message("Task updated!");
   await loadData();
 }
 
+function taskHTML(t) {
+  return `
+    <div class="task ${t.is_done ? "done" : ""}">
+      <div class="task-info">
+        <div class="task-title">${escapeHTML(t.title)}</div>
+        ${t.description ? `<div class="small">${escapeHTML(t.description)}</div>` : ""}
+        <span class="tag">${escapeHTML(priorityName(t.priority))} priority</span>
+        ${t.deadline ? `<span class="tag">Due: ${escapeHTML(formatDate(t.deadline))}</span>` : ""}
+        ${t.first_step ? `<div class="small">First step: ${escapeHTML(t.first_step)}</div>` : ""}
+      </div>
+      <div class="task-actions">
+        <button onclick="toggleTask('${t.id}',${Boolean(t.is_done)})">${t.is_done ? "Undo" : "✓ Done"}</button>
+        <button class="secondary" onclick="editTask('${t.id}')">✎ Edit</button>
+        <button class="danger" onclick="deleteTask('${t.id}')">×</button>
+      </div>
+    </div>`;
+}
+
 function renderTasks() {
-
   const filter = document.getElementById("taskFilter").value;
-
   let filtered = [...tasks];
 
-  if (filter === "pending") {
-    filtered = filtered.filter(t => !t.completed);
-  }
+  if (filter === "pending") filtered = filtered.filter(t => !t.is_done);
+  if (filter === "completed") filtered = filtered.filter(t => t.is_done);
+  if (filter === "High") filtered = filtered.filter(t => Number(t.priority) === 3);
 
-  if (filter === "completed") {
-    filtered = filtered.filter(t => t.completed);
-  }
-
-  if (filter === "High") {
-    filtered = filtered.filter(t => t.priority === "High");
-  }
-
-  const container = document.getElementById("taskList");
-
-  if (!filtered.length) {
-    container.innerHTML = '<div class="empty">No tasks here yet 🌷</div>';
-    return;
-  }
-
-  container.innerHTML = filtered.map(t => `
-
-    <div class="task ${t.completed ? "done" : ""}">
-
-      <div class="task-info">
-
-        <div class="task-title">${escapeHTML(t.title)}</div>
-
-        <div class="small">${escapeHTML(t.description || "")}</div>
-
-        <span class="tag">${escapeHTML(t.priority)}</span>
-
-        ${t.due_date ?
-          `<span class="tag">Due: ${escapeHTML(t.due_date)}</span>` : ""}
-
-        ${t.first_step ?
-          `<div class="small">First step: ${escapeHTML(t.first_step)}</div>` : ""}
-
-      </div>
-
-      <div class="task-actions">
-
-        <button onclick="toggleTask('${t.id}',${t.completed})">
-          ${t.completed ? "Undo" : "✓"}
-        </button>
-
-        <button class="secondary" onclick="editTask('${t.id}')">✎</button>
-
-        <button class="danger" onclick="deleteTask('${t.id}')">×</button>
-
-      </div>
-
-    </div>
-
-  `).join("");
+  document.getElementById("taskList").innerHTML = filtered.length
+    ? filtered.map(taskHTML).join("")
+    : '<div class="empty">No tasks here yet 🌷</div>';
 }
 
-// ======================================
+// ==========================================
 // 6. DASHBOARD
-// ======================================
+// ==========================================
 
 function renderDashboard() {
-
-  const completed = tasks.filter(t => t.completed).length;
-
-  const minutes = sessions.reduce(
-    (sum,s) => sum + Number(s.duration_minutes || 0),0
-  );
+  const completed = tasks.filter(t => t.is_done).length;
+  const focusSeconds = sessions.reduce((sum,s) => sum + Number(s.actual_seconds || 0),0);
 
   document.getElementById("totalTasks").textContent = tasks.length;
-
   document.getElementById("completedTasks").textContent = completed;
+  document.getElementById("focusMinutes").textContent = Math.round(focusSeconds/60);
 
-  document.getElementById("focusMinutes").textContent = minutes;
+  const todays = tasks.filter(t => !t.is_done && (!t.deadline || t.deadline <= today()));
 
-  const todays = tasks.filter(t =>
-    !t.completed && (
-      t.due_date === today() || !t.due_date
-    )
-  );
-
-  document.getElementById("todayTasks").innerHTML =
-    todays.length ? todays.map(t => `
-      <div class="task">
-        <div class="task-info">
-          <div class="task-title">${escapeHTML(t.title)}</div>
-          <span class="tag">${escapeHTML(t.priority)}</span>
-        </div>
-        <button onclick="toggleTask('${t.id}',false)">✓ Done</button>
-      </div>
-    `).join("") :
-    '<div class="empty">Your task list is clear! 💗</div>';
+  document.getElementById("todayTasks").innerHTML = todays.length
+    ? todays.map(taskHTML).join("")
+    : '<div class="empty">Your task list is clear! 💗</div>';
 }
 
-// ======================================
-// 7. FOCUS TIMER
-// ======================================
+// ==========================================
+// 7. FOCUS TIMER AND SESSION RECORDING
+// ==========================================
 
 let selectedMinutes = 25;
 let remainingSeconds = 1500;
+let elapsedSeconds = 0;
 let timerInterval = null;
 let timerRunning = false;
 let startedAt = null;
 let selectedFocusTask = null;
+let savingSession = false;
 
 function setTimer(minutes) {
-
-  if (timerRunning) {
-    return message("Pause or reset your current session first.");
+  if (timerRunning || elapsedSeconds > 0) {
+    return message("Finish or reset your current session first.");
   }
-
   selectedMinutes = minutes;
   remainingSeconds = minutes * 60;
   updateTimerDisplay();
 }
 
 function updateTimerDisplay() {
-
   const mins = Math.floor(remainingSeconds/60);
   const secs = remainingSeconds%60;
-
   document.getElementById("timer").textContent =
-    String(mins).padStart(2,"0") + ":" +
-    String(secs).padStart(2,"0");
+    String(mins).padStart(2,"0") + ":" + String(secs).padStart(2,"0");
 }
 
 function startTimer() {
-
+  if (!requireLogin()) return;
   if (timerRunning) return;
-
-  if (remainingSeconds <= 0) resetTimer();
+  if (remainingSeconds <= 0) remainingSeconds = selectedMinutes * 60;
 
   if (!startedAt) {
     startedAt = new Date();
@@ -844,231 +588,281 @@ function startTimer() {
   }
 
   timerRunning = true;
-
   document.getElementById("timerStatus").textContent =
     "You're doing great. Stay focused! 🌸";
 
   timerInterval = setInterval(async () => {
-
     remainingSeconds--;
+    elapsedSeconds++;
     updateTimerDisplay();
 
     if (remainingSeconds <= 0) {
       clearInterval(timerInterval);
+      timerInterval = null;
       timerRunning = false;
 
-      await saveSession(selectedMinutes);
-
-      startedAt = null;
-      selectedFocusTask = null;
-
-      remainingSeconds = selectedMinutes * 60;
-      updateTimerDisplay();
-
-      document.getElementById("timerStatus").textContent =
-        "Session completed! Amazing work! 🎉";
-
-      message("Focus session saved!");
-      await loadData();
+      const saved = await saveCurrentSession(true);
+      if (saved) {
+        clearTimerState();
+        document.getElementById("timerStatus").textContent =
+          "Session completed! Amazing work! 🎉";
+        message("Focus session saved!");
+        await loadData();
+      } else {
+        document.getElementById("timerStatus").textContent =
+          "Session finished, but saving failed. Please try again.";
+      }
     }
-
   },1000);
 }
 
 function pauseTimer() {
-
+  if (!timerRunning) return;
   clearInterval(timerInterval);
+  timerInterval = null;
   timerRunning = false;
-
   document.getElementById("timerStatus").textContent =
-    "Paused. Take your time.";
+    "Paused. Press Start when you're ready to continue.";
 }
 
 async function resetTimer() {
+  if (savingSession) return;
+  if (elapsedSeconds > 0) {
+    const saved = await saveCurrentSession(false);
+    if (!saved) return message("Could not save your session. Please try again.");
+    await loadData();
+  }
+  clearTimerState();
+  document.getElementById("timerStatus").textContent = "Timer reset.";
+}
 
+async function saveCurrentSession(completed) {
+  if (!startedAt || elapsedSeconds <= 0 || !currentUser || savingSession) return true;
+
+  savingSession = true;
+  const payload = {
+    user_id:currentUser.id,
+    planned_minutes:selectedMinutes,
+    actual_seconds:elapsedSeconds,
+    started_at:startedAt.toISOString(),
+    ended_at:new Date().toISOString(),
+    completed:Boolean(completed),
+    task_id:selectedFocusTask
+  };
+
+  const {error} = await db.from("focus_sessions").insert(payload);
+  savingSession = false;
+
+  if (error) {
+    message("Session could not be saved: " + error.message);
+    return false;
+  }
+  return true;
+}
+
+function clearTimerState() {
   clearInterval(timerInterval);
+  timerInterval = null;
   timerRunning = false;
   startedAt = null;
   selectedFocusTask = null;
+  elapsedSeconds = 0;
   remainingSeconds = selectedMinutes * 60;
-
   updateTimerDisplay();
-
-  document.getElementById("timerStatus").textContent =
-    "Timer reset.";
 }
 
-async function saveSession(minutes) {
-
-  const {error} = await db.from("focus_sessions").insert({
-
-    user_id:currentUser.id,
-    duration_minutes:minutes,
-    task_id:selectedFocusTask,
-    started_at:startedAt.toISOString(),
-    completed_at:new Date().toISOString()
-
-  });
-
-  if (error) message("Session could not be saved: " + error.message);
-}
-
-// ======================================
+// ==========================================
 // 8. FOCUS TASK SELECTOR
-// ======================================
+// ==========================================
 
 function renderFocusTasks() {
-
   const select = document.getElementById("focusTask");
+  const previous = select.value;
+  const activeTasks = tasks.filter(t => !t.is_done);
 
   select.innerHTML =
     '<option value="">General focus session</option>' +
+    activeTasks.map(t =>
+      `<option value="${t.id}">${escapeHTML(t.title)}</option>`
+    ).join("");
 
-    tasks.filter(t => !t.completed).map(t => `
-      <option value="${t.id}">${escapeHTML(t.title)}</option>
-    `).join("");
+  if (activeTasks.some(t => t.id === previous)) select.value = previous;
 }
 
-// ======================================
+// ==========================================
 // 9. DISTRACTION PARKING LOT
-// ======================================
+// ==========================================
 
 async function addDistraction() {
-
-  const content = document.getElementById("distractionInput")
-    .value.trim();
-
+  if (!requireLogin()) return;
+  const content = document.getElementById("distractionInput").value.trim();
   if (!content) return message("Write something first.");
 
   const {error} = await db.from("distractions").insert({
-
     user_id:currentUser.id,
     content
-
   });
 
-  if (error) return message(error.message);
+  if (error) return message("Could not save distraction: " + error.message);
 
   document.getElementById("distractionInput").value = "";
-
-  await loadData();
   message("Thought parked successfully! 🌸");
+  await loadData();
+}
+
+async function resolveDistraction(id) {
+  if (!requireLogin()) return;
+  const distraction = distractions.find(d => d.id === id);
+  if (!distraction) return;
+
+  const {error} = await db.from("distractions").update({
+    resolved_at:distraction.resolved_at ? null : new Date().toISOString()
+  }).eq("id",id).eq("user_id",currentUser.id);
+
+  if (error) return message("Could not update thought: " + error.message);
+  await loadData();
 }
 
 async function deleteDistraction(id) {
+  if (!requireLogin()) return;
+  const {error} = await db.from("distractions").delete()
+    .eq("id",id).eq("user_id",currentUser.id);
 
-  const {error} = await db.from("distractions")
-    .delete()
-    .eq("id",id);
-
-  if (error) return message(error.message);
-
+  if (error) return message("Could not delete thought: " + error.message);
   await loadData();
 }
 
 function renderDistractions() {
-
   const container = document.getElementById("distractionList");
 
   if (!distractions.length) {
-    container.innerHTML =
-      '<div class="empty">Nothing parked here yet!</div>';
+    container.innerHTML = '<div class="empty">Nothing parked here yet!</div>';
     return;
   }
 
   container.innerHTML = distractions.map(d => `
-
-    <div class="task">
-
-      <div class="task-info">${escapeHTML(d.content)}</div>
-
-      <button class="danger"
-      onclick="deleteDistraction('${d.id}')">×</button>
-
+    <div class="task ${d.resolved_at ? "done" : ""}">
+      <div class="task-info">
+        ${escapeHTML(d.content)}
+        <div class="small">${d.resolved_at ? "Resolved" : "Still parked"}</div>
+      </div>
+      <div class="task-actions">
+        <button class="success" onclick="resolveDistraction('${d.id}')">
+          ${d.resolved_at ? "Reopen" : "Resolve"}
+        </button>
+        <button class="danger" onclick="deleteDistraction('${d.id}')">×</button>
+      </div>
     </div>
-
   `).join("");
 }
 
-// ======================================
-// 10. DATA SCIENCE & ANALYTICS
-// ======================================
+// ==========================================
+// 10. DATA SCIENCE AND ANALYTICS
+// ==========================================
 
 function renderAnalytics() {
-
-  const completed = tasks.filter(t => t.completed).length;
-
+  const completed = tasks.filter(t => t.is_done).length;
   const total = tasks.length;
+  const totalSeconds = sessions.reduce((sum,s) => sum + Number(s.actual_seconds || 0),0);
+  const totalMinutes = Math.round(totalSeconds/60);
+  const average = sessions.length ? Math.round(totalSeconds/sessions.length/60) : 0;
+  const longest = sessions.length
+    ? Math.round(Math.max(...sessions.map(s => Number(s.actual_seconds || 0)))/60)
+    : 0;
+  const rate = total ? Math.round(completed/total*100) : 0;
 
-  const minutes = sessions.reduce(
-    (sum,s) => sum + Number(s.duration_minutes || 0),0
-  );
-
-  const average = sessions.length ?
-    Math.round(minutes/sessions.length) : 0;
-
-  const longest = sessions.length ?
-    Math.max(...sessions.map(s => Number(s.duration_minutes || 0))) : 0;
-
-  const rate = total ?
-    Math.round((completed/total)*100) : 0;
-
-  document.getElementById("analyticsSessions").textContent =
-    sessions.length;
-
-  document.getElementById("analyticsMinutes").textContent =
-    minutes;
-
-  document.getElementById("completionRate").textContent =
-    rate + "%";
-
+  document.getElementById("analyticsSessions").textContent = sessions.length;
+  document.getElementById("analyticsMinutes").textContent = totalMinutes;
+  document.getElementById("completionRate").textContent = rate + "%";
   document.getElementById("averageSession").textContent =
     "Average session: " + average + " minutes";
-
   document.getElementById("bestSession").textContent =
     "Longest recorded session: " + longest + " minutes";
 
-  const high = tasks.filter(t => t.priority === "High").length;
+  const high = tasks.filter(t => Number(t.priority) === 3).length;
+  const completedHigh = tasks.filter(t => Number(t.priority) === 3 && t.is_done).length;
 
   document.getElementById("priorityInsight").textContent =
-    "High-priority tasks: " + high;
+    `High-priority tasks: ${completedHigh} completed out of ${high}.`;
 
-  let suggestions = [];
+  const suggestions = [];
 
   if (!sessions.length) {
     suggestions.push("Try your first focus session to start building your focus history.");
-  }
-
-  if (sessions.length && average < 25) {
+  } else if (average < 25) {
     suggestions.push("Your average session is under 25 minutes. Try experimenting with a 25-minute session.");
-  }
-
-  if (sessions.length && average >= 25) {
-    suggestions.push("You've been completing sessions of 25 minutes or more. Keep tracking what works.");
+  } else {
+    suggestions.push("Your average session is 25 minutes or more. Keep tracking what works for you.");
   }
 
   if (total && rate >= 70) {
     suggestions.push("You've completed a large share of your recorded tasks. Keep up the consistency!");
-  }
-
-  if (total && rate < 70) {
-    suggestions.push("Try breaking pending tasks into smaller first steps.");
-  }
-
-  if (!total) {
+  } else if (total) {
+    suggestions.push("Try breaking pending tasks into smaller first steps to make them easier to begin.");
+  } else {
     suggestions.push("Add some tasks to begin tracking your progress.");
+  }
+
+  if (high > 0 && completedHigh < high) {
+    suggestions.push("Consider choosing one pending high-priority task for your next focus session.");
   }
 
   document.getElementById("suggestions").innerHTML =
     suggestions.map(s => `<p>🌸 ${escapeHTML(s)}</p>`).join("");
+
+  renderFocusChart();
 }
 
-// ======================================
+function renderFocusChart() {
+  const container = document.getElementById("focusChart");
+  const days = [];
+
+  for (let i=6;i>=0;i--) {
+    const date = new Date();
+    date.setDate(date.getDate()-i);
+    const key = [
+      date.getFullYear(),
+      String(date.getMonth()+1).padStart(2,"0"),
+      String(date.getDate()).padStart(2,"0")
+    ].join("-");
+    days.push({
+      key,
+      label:date.toLocaleDateString(undefined,{weekday:"short"}),
+      seconds:0
+    });
+  }
+
+  sessions.forEach(s => {
+    if (!s.started_at) return;
+    const date = new Date(s.started_at);
+    const key = [
+      date.getFullYear(),
+      String(date.getMonth()+1).padStart(2,"0"),
+      String(date.getDate()).padStart(2,"0")
+    ].join("-");
+    const day = days.find(d => d.key === key);
+    if (day) day.seconds += Number(s.actual_seconds || 0);
+  });
+
+  const max = Math.max(1,...days.map(d => d.seconds));
+
+  container.innerHTML = days.map(d => {
+    const minutes = Math.round(d.seconds/60);
+    const width = Math.round(d.seconds/max*100);
+    return `
+      <div class="bar-row">
+        <span>${d.label}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div>
+        <span>${minutes}m</span>
+      </div>`;
+  }).join("");
+}
+
+// ==========================================
 // 11. RENDER EVERYTHING
-// ======================================
+// ==========================================
 
 function renderAll() {
-
   renderTasks();
   renderDashboard();
   renderFocusTasks();
@@ -1076,61 +870,56 @@ function renderAll() {
   renderAnalytics();
 }
 
-// ======================================
+// ==========================================
 // 12. NAVIGATION
-// ======================================
+// ==========================================
 
 function showPage(page,button) {
-
-  document.querySelectorAll(".page").forEach(p => {
-    p.classList.add("hidden");
-  });
-
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
   document.getElementById(page).classList.remove("hidden");
 
-  document.querySelectorAll("nav button").forEach(b => {
-    b.classList.remove("active");
-  });
-
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
   if (button) button.classList.add("active");
+  else {
+    const navButton = [...document.querySelectorAll("nav button")]
+      .find(b => b.getAttribute("onclick")?.includes(`'${page}'`));
+    if (navButton) navButton.classList.add("active");
+  }
 }
 
-// ======================================
+// ==========================================
 // 13. AUTOMATIC LOGIN CHECK
-// ======================================
+// ==========================================
 
 async function checkSession() {
-
+  if (!db) return;
   const {data,error} = await db.auth.getSession();
 
   if (error) return message(error.message);
 
   if (data.session) {
-
     currentUser = data.session.user;
     await initializeApp();
-
   }
-
 }
 
-db.auth.onAuthStateChange((event,session) => {
+if (db) {
+  db.auth.onAuthStateChange((event,session) => {
+    if (event === "SIGNED_OUT") {
+      currentUser = null;
+      tasks = [];
+      distractions = [];
+      sessions = [];
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+    }
+  });
 
-  if (event === "SIGNED_OUT") {
-
-    currentUser = null;
-    document.getElementById("appScreen").classList.add("hidden");
-    document.getElementById("authScreen").classList.remove("hidden");
-
-  }
-
-});
-
-checkSession();
-
+  checkSession();
+}
 </script>
-
 </body>
 </html>
+
 
 
