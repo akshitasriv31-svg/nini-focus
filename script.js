@@ -24,6 +24,8 @@
     timerInterval: null,
     editingId: null
   };
+  let niniHistory = [];
+let niniSending = false;
 
   const els = {
     taskList: $("#taskList"),
@@ -960,6 +962,12 @@
       );
     });
   });
+// ======================================
+// NINI AI — CHATBOT FUNCTIONS
+// ======================================
+  function renderNiniMessage(role, content) {
+  // Nini AI message rendering code goes here
+}
 
   // INITIALIZE APP
 
