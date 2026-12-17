@@ -4,271 +4,229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NiniFocus | Your AI Focus Companion</title>
+<title>NiniFocus</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
-  --pink: #f3b5d0;
-  --purple: #c8b5f5;
-  --dark: #55405e;
-  --text: #57485b;
-  --bg: #fff8fc;
-  --white: #ffffff;
-  --border: #f0deeb;
+  --pink:#f6c5d9;
+  --dark:#a63e70;
+  --bg:#fff8fb;
+  --ink:#493747;
+  --light:#ffe6f0;
+  --white:#ffffff;
+  --muted:#927b89;
+  --green:#d9f0df;
+  --border:#f1dce6;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: var(--text);
-  background: linear-gradient(135deg, #fff8fc, #f7f2ff);
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
 }
 
 header {
-  padding: 25px 18px;
-  text-align: center;
-  background: linear-gradient(120deg, #f8d4e5, #ded3ff);
+  background:var(--light);
+  padding:22px;
+  text-align:center;
 }
 
 header h1 {
-  margin: 0;
-  color: var(--dark);
-  font-size: 32px;
+  margin:0;
+  color:var(--dark);
+  font-size:30px;
 }
 
-header p {
-  margin-bottom: 0;
+header p { margin:7px 0 0; }
+
+nav {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:15px;
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:5;
+  box-shadow:0 2px 8px #00000008;
+}
+
+button {
+  background:var(--pink);
+  color:var(--ink);
+  border:none;
+  border-radius:10px;
+  padding:11px 16px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button:hover { opacity:.85; }
+
+button.active {
+  background:var(--dark);
+  color:white;
+}
+
+button.secondary {
+  background:#f3e9ef;
+}
+
+button.danger {
+  background:#f9d5d5;
 }
 
 main {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
+  max-width:850px;
+  margin:25px auto;
+  padding:0 17px 40px;
 }
 
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
+.card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:20px;
+  margin-bottom:17px;
+  box-shadow:0 3px 12px #a63e700b;
 }
 
-button, .button-link {
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 16px;
-  background: #f3eafb;
-  color: var(--dark);
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
+h2 { color:var(--dark); margin-top:0; }
+
+h3 { margin-top:0; }
+
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  margin:7px 0 13px;
+  border:1px solid #e9cfdb;
+  border-radius:9px;
+  font-family:Arial;
+  background:#fffafd;
+  color:var(--ink);
 }
 
-button:hover, .button-link:hover {
-  filter: brightness(.97);
-}
-
-button.primary {
-  background: linear-gradient(120deg, var(--pink), var(--purple));
-}
-
-button:focus-visible, input:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid #a98bda;
-  outline-offset: 2px;
-}
-
-.panel {
-  background: rgba(255,255,255,.92);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 22px;
-  margin-bottom: 18px;
-  box-shadow: 0 6px 22px rgba(110,75,110,.06);
-}
-
-h2 {
-  color: var(--dark);
-  margin-top: 0;
-}
-
-.muted {
-  color: #927d96;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.stat {
-  font-size: 28px;
-  font-weight: bold;
-  color: var(--dark);
-}
-
-input, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font: inherit;
-  color: var(--text);
-  background: white;
-}
-
-textarea {
-  min-height: 90px;
-  resize: vertical;
-}
+textarea { resize:vertical; }
 
 label {
-  font-size: 14px;
-  font-weight: bold;
+  font-size:13px;
+  font-weight:bold;
+}
+
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
 }
 
 .task {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  padding:14px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin:10px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:flex-start;
 }
 
-.task:last-child {
-  border-bottom: 0;
+.task.done { opacity:.55; }
+
+.task.done .task-title {
+  text-decoration:line-through;
 }
 
-.done {
-  text-decoration: line-through;
-  opacity: .55;
+.task-info { flex:1; min-width:0; }
+
+.task-title { font-weight:bold; }
+
+.small {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:7px;
 }
 
-.page.hidden, .hidden {
-  display: none !important;
+.tag {
+  display:inline-block;
+  background:var(--light);
+  color:var(--dark);
+  border-radius:20px;
+  padding:4px 9px;
+  font-size:11px;
+  margin:5px 3px 0 0;
 }
 
-#taskList:empty::after {
-  content: "No tasks yet. Add one small step 🌷";
-  display: block;
-  padding: 15px 0;
-  color: #927d96;
+.task-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
 }
 
-#chat {
-  background: #fff9fd;
-  border-radius: 14px;
-  padding: 14px;
-  min-height: 100px;
-  margin: 12px 0;
-  white-space: pre-wrap;
-  line-height: 1.6;
+.task-actions button {
+  padding:7px 10px;
+  font-size:12px;
 }
 
 .timer {
-  font-size: clamp(42px, 9vw, 68px);
-  font-weight: bold;
-  color: var(--dark);
-  text-align: center;
-  margin: 20px 0;
-  font-variant-numeric: tabular-nums;
+  font-size:65px;
+  font-weight:bold;
+  text-align:center;
+  color:var(--dark);
+  margin:20px 0;
 }
 
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #927d96;
-  font-size: 12px;
+.timer-buttons {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
 }
 
-/* GOAL LOCK SCREEN */
-
-#lockScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  background: linear-gradient(145deg, #f9d9e8, #e4d9ff, #fff7fc);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+.stat-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
 }
 
-.lock-card {
-  width: min(440px, 100%);
-  background: rgba(255,255,255,.94);
-  padding: 30px 23px;
-  border-radius: 26px;
-  text-align: center;
-  box-shadow: 0 15px 55px rgba(80,50,90,.15);
+.stat {
+  background:var(--light);
+  border-radius:12px;
+  padding:16px;
+  text-align:center;
 }
 
-.lock-icon {
-  font-size: 45px;
-  margin-bottom: 8px;
+.stat strong {
+  display:block;
+  font-size:25px;
+  color:var(--dark);
 }
 
-.lock-card h2 {
-  font-size: 25px;
-  margin-bottom: 8px;
+.empty {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
 }
 
-.lock-goal {
-  background: #fff4fa;
-  padding: 15px;
-  border-radius: 14px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+.hidden { display:none !important; }
+
+#message {
+  text-align:center;
+  padding:10px;
+  color:var(--dark);
+  font-size:13px;
 }
 
-.lock-card button, .lock-card a {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-}
-
-#interruptPanel {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-
-#interruptPanel p {
-  line-height: 1.5;
-}
-
-.notice {
-  font-size: 12px;
-  color: #927d96;
-  line-height: 1.5;
-}
-
-@media(max-width: 520px) {
-  main {
-    padding: 14px;
-  }
-
-  .row {
-    grid-template-columns: 1fr;
-  }
-
-  nav button {
-    flex: 1;
-  }
-
-  .panel {
-    padding: 17px;
-  }
+@media(max-width:550px) {
+  .form-grid { grid-template-columns:1fr; }
+  .stat-grid { grid-template-columns:1fr 1fr; }
+  .timer { font-size:48px; }
+  .task { flex-direction:column; }
 }
 </style>
 </head>
@@ -276,586 +234,900 @@ footer {
 <body>
 
 <header>
-  <h1>🌷 NiniFocus</h1>
-  <p>Your AI focus companion. Less pressure, one step at a time.</p>
+  <h1>🌸 NiniFocus</h1>
+  <p>Your little space to focus, plan and grow.</p>
 </header>
+
+<div id="message"></div>
+
+<!-- AUTHENTICATION -->
+
+<main id="authScreen">
+  <div class="card">
+    <h2>Welcome to NiniFocus 💗</h2>
+    <p>Create an account or log in to access your personal workspace.</p>
+
+    <label>Email</label>
+    <input id="email" type="email" placeholder="Your email">
+
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Password">
+
+    <button onclick="signUp()">Create Account</button>
+    <button onclick="signIn()">Log In</button>
+  </div>
+</main>
+
+<!-- APPLICATION -->
+
+<div id="appScreen" class="hidden">
+
+<nav>
+  <button class="active" onclick="showPage('dashboard',this)">My Day</button>
+  <button onclick="showPage('tasks',this)">Tasks</button>
+  <button onclick="showPage('focus',this)">Focus Room</button>
+  <button onclick="showPage('distractions',this)">Parking Lot</button>
+  <button onclick="showPage('insights',this)">Data Insights</button>
+  <button class="secondary" onclick="signOut()">Log Out</button>
+</nav>
 
 <main>
 
-<nav>
-  <button class="primary" onclick="showPage('home')">My Day</button>
-  <button onclick="showPage('tasks')">Tasks</button>
-  <button onclick="showPage('ai')">Nini AI</button>
-  <button onclick="showPage('focus')">Focus Mode</button>
-</nav>
+<!-- DASHBOARD -->
 
-<!-- HOME -->
+<section id="dashboard" class="page">
 
-<section id="home" class="page">
-  <div class="panel">
-    <h2>Welcome back 💗</h2>
-    <p class="muted">
-      You don't need to do everything at once.
-      Let's find your next manageable step.
-    </p>
+  <div class="card">
+    <h2>My Day ☀️</h2>
+    <p id="welcomeText">Welcome back!</p>
 
-    <div class="row">
-      <div>
-        <span class="muted">Tasks completed</span>
-        <div class="stat" id="completedCount">0</div>
+    <div class="stat-grid">
+      <div class="stat">
+        <strong id="totalTasks">0</strong>
+        <span>Tasks</span>
       </div>
-      <div>
-        <span class="muted">Tasks remaining</span>
-        <div class="stat" id="remainingCount">0</div>
+      <div class="stat">
+        <strong id="completedTasks">0</strong>
+        <span>Completed</span>
+      </div>
+      <div class="stat">
+        <strong id="focusMinutes">0</strong>
+        <span>Focus minutes</span>
       </div>
     </div>
   </div>
 
-  <div class="panel">
-    <h2>Today's priorities ✨</h2>
-    <div id="todayList"></div>
-    <button class="primary" onclick="showPage('tasks')">
-      + Add a task
-    </button>
+  <div class="card">
+    <h2>Today's Tasks</h2>
+    <div id="todayTasks"></div>
+    <button onclick="showPage('tasks')">+ Add a task</button>
   </div>
 
-  <div class="panel">
-    <h2>Your focus time</h2>
-    <div class="stat"><span id="minutes">0</span> minutes</div>
-    <p class="muted">Every focused minute counts.</p>
+  <div class="card">
+    <h2>A little reminder 🌷</h2>
+    <p>Progress doesn't have to be perfect. Just start with one small step.</p>
   </div>
+
 </section>
 
 <!-- TASKS -->
 
 <section id="tasks" class="page hidden">
-  <div class="panel">
-    <h2>Add a task 📝</h2>
 
-    <form id="taskForm">
-      <label for="taskName">What do you need to do?</label>
-      <input id="taskName"
-        placeholder="e.g. Revise chemical bonding"
-        required maxlength="180">
+  <div class="card">
+    <h2>Task Manager ✨</h2>
 
-      <label for="taskPriority">Priority</label>
-      <select id="taskPriority"
-        style="width:100%;padding:12px;margin:7px 0 14px;border:1px solid var(--border);border-radius:12px;">
-        <option value="High">High</option>
-        <option value="Medium" selected>Medium</option>
-        <option value="Low">Low</option>
-      </select>
+    <input id="taskTitle" placeholder="What do you need to do?">
 
-      <button class="primary" type="submit">Add task</button>
-    </form>
+    <textarea id="taskDescription" rows="2"
+    placeholder="Add a description (optional)"></textarea>
+
+    <div class="form-grid">
+
+      <div>
+        <label>Priority</label>
+        <select id="taskPriority">
+          <option value="Low">Low</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Deadline</label>
+        <input id="taskDate" type="date">
+      </div>
+
+    </div>
+
+    <label>Break it into a first step</label>
+    <input id="taskStep" placeholder="What's the smallest first step?">
+
+    <button onclick="addTask()">Add Task +</button>
   </div>
 
-  <div class="panel">
-    <h2>Your task list</h2>
+  <div class="card">
+    <h2>Your Tasks</h2>
+
+    <select id="taskFilter" onchange="renderTasks()">
+      <option value="all">All tasks</option>
+      <option value="pending">Pending</option>
+      <option value="completed">Completed</option>
+      <option value="High">High priority</option>
+    </select>
+
     <div id="taskList"></div>
   </div>
+
 </section>
 
-<!-- AI COACH -->
-
-<section id="ai" class="page hidden">
-  <div class="panel">
-    <h2>Meet Nini AI 🧠</h2>
-    <p class="muted">
-      Tell Nini what's overwhelming you. Get a starting point,
-      a smaller plan, or help choosing what to do first.
-    </p>
-
-    <div id="chat" aria-live="polite">
-      Nini: Hey! 💗 What's on your mind? We can take it one step at a time.
-    </div>
-
-    <form id="aiForm">
-      <label for="aiInput">Message Nini</label>
-      <textarea id="aiInput"
-        placeholder="I have three chapters to study and don't know where to start..."
-        required maxlength="1000"></textarea>
-      <button class="primary" type="submit">Ask Nini ✨</button>
-    </form>
-
-    <p class="notice">
-      Demo AI: this starter version uses simple built-in responses.
-      It does not send your messages to an AI service.
-    </p>
-  </div>
-</section>
-
-<!-- FOCUS MODE -->
+<!-- FOCUS ROOM -->
 
 <section id="focus" class="page hidden">
-  <div class="panel">
-    <h2>Prepare your focus session 🔒</h2>
-    <p class="muted">
-      Choose one clear goal. When you begin, NiniFocus opens
-      the focus shield.
-    </p>
 
-    <form id="focusForm">
-      <label for="focusGoal">Your goal</label>
-      <input id="focusGoal"
-        placeholder="e.g. Solve 10 maths questions"
-        required maxlength="180">
+  <div class="card">
+    <h2>Focus Room ⏳</h2>
+    <p>Choose a session length and concentrate on one task.</p>
 
-      <label for="focusDuration">Session length (minutes)</label>
-      <input id="focusDuration" type="number"
-        min="1" max="180" value="25" required>
-
-      <button class="primary" type="submit">
-        🔒 Start Focus Lock
-      </button>
-    </form>
-
-    <p class="notice">
-      This is a website-level focus shield, not a device-wide
-      app blocker. You can still switch tabs or apps.
-    </p>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  Made with care 🌷 NiniFocus — your progress, your pace.
-</footer>
-
-<!-- FOCUS SHIELD -->
-
-<div id="lockScreen" class="hidden" role="dialog"
-  aria-modal="true" aria-labelledby="lockTitle">
-
-  <div class="lock-card">
-    <div class="lock-icon">🔒🌷</div>
-
-    <h2 id="lockTitle">You're in focus mode</h2>
-    <p class="muted">One thing at a time. You've got this.</p>
-
-    <div class="lock-goal">
-      <strong>Your goal</strong>
-      <div id="lockGoal"></div>
-    </div>
+    <label>Select a task</label>
+    <select id="focusTask">
+      <option value="">General focus session</option>
+    </select>
 
     <div class="timer" id="timer">25:00</div>
 
-    <p id="lockMessage" aria-live="polite">
-      Protect this time for yourself.
-    </p>
-
-    <button class="primary" onclick="completeGoal()">
-      ✓ I've achieved my goal
-    </button>
-
-    <button onclick="askImportance()">
-      Is this interruption important?
-    </button>
-
-    <div id="interruptPanel" class="hidden">
-      <p><strong>Do you really need to leave focus?</strong></p>
-      <p class="muted">
-        Emergencies and genuinely urgent matters come first.
-        If it can wait, you can return to your session.
-      </p>
-
-      <a id="callLink" class="button-link primary"
-        href="tel:"
-        onclick="return makeCall(event)">
-        📞 Call someone
-      </a>
-
-      <button class="primary" onclick="confirmImportant()">
-        Yes, it's important — unlock
-      </button>
-
-      <button onclick="cancelInterruption()">
-        No, return to focus
-      </button>
+    <div class="timer-buttons">
+      <button onclick="setTimer(15)">15 min</button>
+      <button onclick="setTimer(25)">25 min</button>
+      <button onclick="setTimer(45)">45 min</button>
+      <button onclick="setTimer(60)">60 min</button>
     </div>
 
-    <p class="notice">
-      This screen cannot block your device's Home button,
-      other apps, or browser navigation.
-    </p>
+    <br>
+
+    <div class="timer-buttons">
+      <button onclick="startTimer()">Start</button>
+      <button class="secondary" onclick="pauseTimer()">Pause</button>
+      <button class="secondary" onclick="resetTimer()">Reset</button>
+    </div>
+
+    <p id="timerStatus" style="text-align:center">Ready when you are! 🌸</p>
   </div>
+
+</section>
+
+<!-- DISTRACTIONS -->
+
+<section id="distractions" class="page hidden">
+
+  <div class="card">
+    <h2>Distraction Parking Lot 🅿️</h2>
+    <p>Write down anything distracting you. You can come back to it later.</p>
+
+    <textarea id="distractionInput" rows="3"
+    placeholder="I need to remember..."></textarea>
+
+    <button onclick="addDistraction()">Park this thought</button>
+  </div>
+
+  <div class="card">
+    <h2>Parked Thoughts</h2>
+    <div id="distractionList"></div>
+  </div>
+
+</section>
+
+<!-- DATA SCIENCE -->
+
+<section id="insights" class="page hidden">
+
+  <div class="card">
+    <h2>Your Focus Analytics 📊</h2>
+
+    <p>Insights calculated from your recorded NiniFocus activity.</p>
+
+    <div class="stat-grid">
+
+      <div class="stat">
+        <strong id="analyticsSessions">0</strong>
+        <span>Sessions</span>
+      </div>
+
+      <div class="stat">
+        <strong id="analyticsMinutes">0</strong>
+        <span>Minutes focused</span>
+      </div>
+
+      <div class="stat">
+        <strong id="completionRate">0%</strong>
+        <span>Task completion</span>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Focus Patterns</h3>
+    <p id="averageSession">Average session: 0 minutes</p>
+    <p id="bestSession">Longest recorded session: 0 minutes</p>
+    <p id="priorityInsight">Complete some tasks to see your patterns.</p>
+  </div>
+
+  <div class="card">
+    <h3>Personalized Suggestions 💡</h3>
+    <div id="suggestions"></div>
+  </div>
+
+  <div class="card">
+    <h3>About the Data Science Component</h3>
+    <p>NiniFocus uses recorded activity to identify patterns in focus duration, task completion and productivity.</p>
+    <p>These patterns can help generate personalized suggestions. They are observations about app usage, not medical or diagnostic assessments.</p>
+  </div>
+
+</section>
+
+</main>
 </div>
 
 <script>
-/* ==========================
-   NINIFOCUS: DATA & STORAGE
-========================== */
 
-const STORAGE_KEY = "ninifocus_v1";
+// ======================================
+// 1. SUPABASE CONFIGURATION
+// ======================================
 
-function loadData() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+const SUPABASE_URL = "https://pvnvlquqjbgxepixyclg.supabase.co";
 
-    if (saved && Array.isArray(saved.tasks)) {
-      return {
-        tasks: saved.tasks,
-        minutes: Number(saved.minutes) || 0
-      };
-    }
-  } catch (error) {
-    console.warn("Could not load saved data.");
-  }
+const SUPABASE_KEY = "sb_publishable_Kxc-2kBURzImyeBjdPXHHw_btf0S4qW";
 
-  return { tasks: [], minutes: 0 };
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+let tasks = [];
+let distractions = [];
+let sessions = [];
+
+// ======================================
+// 2. GENERAL HELPERS
+// ======================================
+
+function message(text) {
+  document.getElementById("message").textContent = text;
+
+  setTimeout(() => {
+    document.getElementById("message").textContent = "";
+  }, 4000);
 }
 
-let data = loadData();
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
 
-let timerInterval = null;
-let remainingSeconds = 0;
-let sessionActive = false;
-let sessionStartTime = null;
-let sessionGoal = "";
+function today() {
+  return new Date().toLocaleDateString("en-CA");
+}
 
-function saveData() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-  } catch (error) {
-    alert("Your browser could not save progress. Storage may be disabled.");
+// ======================================
+// 3. AUTHENTICATION
+// ======================================
+
+async function signUp() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || password.length < 6) {
+    return message("Enter a valid email and a password of at least 6 characters.");
+  }
+
+  const {data,error} = await db.auth.signUp({
+    email,
+    password
+  });
+
+  if (error) return message(error.message);
+
+  if (data.session) {
+    currentUser = data.user;
+    await initializeApp();
+  } else {
+    message("Account created! Check your email to confirm it, then log in.");
   }
 }
 
-/* ==========================
-   NAVIGATION
-========================== */
+async function signIn() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
-function showPage(pageId) {
-  if (sessionActive) return;
-
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("hidden", page.id !== pageId);
+  const {data,error} = await db.auth.signInWithPassword({
+    email,
+    password
   });
 
-  document.querySelectorAll("nav button").forEach(button => {
-    button.classList.remove("primary");
-  });
+  if (error) return message(error.message);
 
-  const pageButtons = {
-    home: 0,
-    tasks: 1,
-    ai: 2,
-    focus: 3
+  currentUser = data.user;
+  await initializeApp();
+}
+
+async function signOut() {
+  await db.auth.signOut();
+  currentUser = null;
+  tasks = [];
+  distractions = [];
+  sessions = [];
+
+  document.getElementById("appScreen").classList.add("hidden");
+  document.getElementById("authScreen").classList.remove("hidden");
+
+  message("You have logged out.");
+}
+
+// ======================================
+// 4. INITIALIZE APP
+// ======================================
+
+async function initializeApp() {
+
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("appScreen").classList.remove("hidden");
+
+  document.getElementById("welcomeText").textContent =
+    "Welcome back, " + (currentUser.email || "Focus Friend") + " 🌸";
+
+  await loadData();
+}
+
+async function loadData() {
+
+  const [taskResult,distractionResult,sessionResult] =
+    await Promise.all([
+
+      db.from("tasks")
+        .select("*")
+        .order("created_at",{ascending:false}),
+
+      db.from("distractions")
+        .select("*")
+        .order("created_at",{ascending:false}),
+
+      db.from("focus_sessions")
+        .select("*")
+        .order("started_at",{ascending:false})
+
+    ]);
+
+  if (taskResult.error) {
+    message("Tasks: " + taskResult.error.message);
+    return;
+  }
+
+  if (distractionResult.error) {
+    message("Distractions: " + distractionResult.error.message);
+    return;
+  }
+
+  if (sessionResult.error) {
+    message("Sessions: " + sessionResult.error.message);
+    return;
+  }
+
+  tasks = taskResult.data || [];
+  distractions = distractionResult.data || [];
+  sessions = sessionResult.data || [];
+
+  renderAll();
+}
+
+// ======================================
+// 5. TASK MANAGEMENT
+// ======================================
+
+async function addTask() {
+
+  const title = document.getElementById("taskTitle").value.trim();
+
+  if (!title) return message("Please enter a task name.");
+
+  const task = {
+    user_id:currentUser.id,
+    title,
+    description:document.getElementById("taskDescription").value,
+    priority:document.getElementById("taskPriority").value,
+    due_date:document.getElementById("taskDate").value || null,
+    first_step:document.getElementById("taskStep").value,
+    completed:false
   };
 
-  document.querySelectorAll("nav button")
-    [pageButtons[pageId]].classList.add("primary");
+  const {error} = await db.from("tasks").insert(task);
+
+  if (error) return message(error.message);
+
+  document.getElementById("taskTitle").value = "";
+  document.getElementById("taskDescription").value = "";
+  document.getElementById("taskDate").value = "";
+  document.getElementById("taskStep").value = "";
+
+  message("Task added successfully! 🌸");
+  await loadData();
 }
 
-/* ==========================
-   TASK MANAGEMENT
-========================== */
+async function toggleTask(id,completed) {
 
-document.getElementById("taskForm")
-  .addEventListener("submit", function(event) {
-    event.preventDefault();
+  const {error} = await db.from("tasks")
+    .update({completed:!completed})
+    .eq("id",id);
 
-    const name = document.getElementById("taskName")
-      .value.trim();
+  if (error) return message(error.message);
 
-    const priority = document.getElementById("taskPriority")
-      .value;
+  await loadData();
+}
 
-    if (!name) return;
+async function deleteTask(id) {
 
-    data.tasks.push({
-      id: Date.now() + Math.random(),
-      name,
-      priority,
-      done: false
-    });
+  if (!confirm("Delete this task?")) return;
 
-    saveData();
-    renderTasks();
-    this.reset();
+  const {error} = await db.from("tasks")
+    .delete()
+    .eq("id",id);
 
-    document.getElementById("taskPriority").value = "Medium";
-  });
+  if (error) return message(error.message);
 
-function toggleTask(id) {
-  const task = data.tasks.find(item => item.id === id);
+  await loadData();
+  message("Task deleted.");
+}
+
+async function editTask(id) {
+
+  const task = tasks.find(t => t.id === id);
   if (!task) return;
 
-  task.done = !task.done;
-  saveData();
-  renderTasks();
-}
+  const title = prompt("Edit task title:",task.title);
+  if (title === null || !title.trim()) return;
 
-function deleteTask(id) {
-  data.tasks = data.tasks.filter(item => item.id !== id);
-  saveData();
-  renderTasks();
+  const {error} = await db.from("tasks")
+    .update({title:title.trim()})
+    .eq("id",id);
+
+  if (error) return message(error.message);
+
+  await loadData();
 }
 
 function renderTasks() {
-  const taskList = document.getElementById("taskList");
-  const todayList = document.getElementById("todayList");
 
-  taskList.innerHTML = "";
-  todayList.innerHTML = "";
+  const filter = document.getElementById("taskFilter").value;
 
-  const priorities = { High: 0, Medium: 1, Low: 2 };
+  let filtered = [...tasks];
 
-  const sorted = [...data.tasks].sort((a, b) => {
-    if (a.done !== b.done) return Number(a.done) - Number(b.done);
-    return priorities[a.priority] - priorities[b.priority];
-  });
+  if (filter === "pending") {
+    filtered = filtered.filter(t => !t.completed);
+  }
 
-  sorted.forEach(task => {
-    const item = document.createElement("div");
-    item.className = "task";
+  if (filter === "completed") {
+    filtered = filtered.filter(t => t.completed);
+  }
 
-    const label = document.createElement("span");
-    label.className = task.done ? "done" : "";
-    label.textContent = task.name + " · " + task.priority;
+  if (filter === "High") {
+    filtered = filtered.filter(t => t.priority === "High");
+  }
 
-    const actions = document.createElement("div");
+  const container = document.getElementById("taskList");
 
-    const check = document.createElement("button");
-    check.textContent = task.done ? "Undo" : "Done";
-    check.setAttribute("aria-label",
-      (task.done ? "Reopen " : "Complete ") + task.name);
-    check.addEventListener("click", () => toggleTask(task.id));
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty">No tasks here yet 🌷</div>';
+    return;
+  }
 
-    const remove = document.createElement("button");
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", "Delete " + task.name);
-    remove.addEventListener("click", () => deleteTask(task.id));
+  container.innerHTML = filtered.map(t => `
 
-    actions.append(check, remove);
-    item.append(label, actions);
-    taskList.appendChild(item);
+    <div class="task ${t.completed ? "done" : ""}">
 
-    if (!task.done && todayList.children.length < 3) {
-      const priorityItem = document.createElement("div");
-      priorityItem.className = "task";
-      priorityItem.textContent = "🌸 " + task.name;
-      todayList.appendChild(priorityItem);
-    }
-  });
+      <div class="task-info">
 
-  const completed = data.tasks.filter(task => task.done).length;
+        <div class="task-title">${escapeHTML(t.title)}</div>
 
-  document.getElementById("completedCount").textContent = completed;
-  document.getElementById("remainingCount").textContent =
-    data.tasks.length - completed;
+        <div class="small">${escapeHTML(t.description || "")}</div>
 
-  document.getElementById("minutes").textContent = data.minutes;
+        <span class="tag">${escapeHTML(t.priority)}</span>
+
+        ${t.due_date ?
+          `<span class="tag">Due: ${escapeHTML(t.due_date)}</span>` : ""}
+
+        ${t.first_step ?
+          `<div class="small">First step: ${escapeHTML(t.first_step)}</div>` : ""}
+
+      </div>
+
+      <div class="task-actions">
+
+        <button onclick="toggleTask('${t.id}',${t.completed})">
+          ${t.completed ? "Undo" : "✓"}
+        </button>
+
+        <button class="secondary" onclick="editTask('${t.id}')">✎</button>
+
+        <button class="danger" onclick="deleteTask('${t.id}')">×</button>
+
+      </div>
+
+    </div>
+
+  `).join("");
 }
 
-/* ==========================
-   NINI AI: DEMO COACH
-========================== */
+// ======================================
+// 6. DASHBOARD
+// ======================================
 
-document.getElementById("aiForm")
-  .addEventListener("submit", function(event) {
-    event.preventDefault();
+function renderDashboard() {
 
-    const input = document.getElementById("aiInput");
-    const message = input.value.trim();
+  const completed = tasks.filter(t => t.completed).length;
 
-    if (!message) return;
+  const minutes = sessions.reduce(
+    (sum,s) => sum + Number(s.duration_minutes || 0),0
+  );
 
-    const chat = document.getElementById("chat");
-    chat.textContent = "You: " + message + "\n\nNini: " + getNiniResponse(message);
+  document.getElementById("totalTasks").textContent = tasks.length;
 
-    input.value = "";
-  });
+  document.getElementById("completedTasks").textContent = completed;
 
-function getNiniResponse(message) {
-  const text = message.toLowerCase();
+  document.getElementById("focusMinutes").textContent = minutes;
 
-  if (text.includes("overwhelm") ||
-      text.includes("too much") ||
-      text.includes("stressed")) {
-    return "Pause for a moment. 💗 Write down everything on your mind, then choose just one small task. You don't need to solve everything right now.";
-  }
+  const todays = tasks.filter(t =>
+    !t.completed && (
+      t.due_date === today() || !t.due_date
+    )
+  );
 
-  if (text.includes("procrastinat") ||
-      text.includes("can't start") ||
-      text.includes("cannot start")) {
-    return "Let's make starting easier. Choose a task and work on it for just five minutes. Your only goal is to begin, not to finish everything.";
-  }
-
-  if (text.includes("study") ||
-      text.includes("exam") ||
-      text.includes("revision")) {
-    return "Try this: (1) Choose one topic. (2) Study it for 20 minutes. (3) Close your notes and recall the key points. (4) Take a short break. Which topic will you start with?";
-  }
-
-  if (text.includes("break") ||
-      text.includes("tired") ||
-      text.includes("rest")) {
-    return "Rest is allowed. 🌷 Take a short break, stretch, drink some water, or step away from your screen. Then decide whether you're ready to continue.";
-  }
-
-  if (text.includes("plan") ||
-      text.includes("priority")) {
-    return "List your tasks and deadlines. Start with the most urgent important task, or the smallest useful step if you're stuck. Add your tasks in the Tasks tab and choose one goal for Focus Mode.";
-  }
-
-  return "Let's break this down together. 💗 What is the smallest action you could take in the next five minutes? Start there, and we can work out the next step afterwards.";
+  document.getElementById("todayTasks").innerHTML =
+    todays.length ? todays.map(t => `
+      <div class="task">
+        <div class="task-info">
+          <div class="task-title">${escapeHTML(t.title)}</div>
+          <span class="tag">${escapeHTML(t.priority)}</span>
+        </div>
+        <button onclick="toggleTask('${t.id}',false)">✓ Done</button>
+      </div>
+    `).join("") :
+    '<div class="empty">Your task list is clear! 💗</div>';
 }
 
-/* ==========================
-   FOCUS LOCK & TIMER
-========================== */
+// ======================================
+// 7. FOCUS TIMER
+// ======================================
 
-document.getElementById("focusForm")
-  .addEventListener("submit", function(event) {
-    event.preventDefault();
+let selectedMinutes = 25;
+let remainingSeconds = 1500;
+let timerInterval = null;
+let timerRunning = false;
+let startedAt = null;
+let selectedFocusTask = null;
 
-    const goal = document.getElementById("focusGoal")
-      .value.trim();
+function setTimer(minutes) {
 
-    const duration = Number(
-      document.getElementById("focusDuration").value
-    );
+  if (timerRunning) {
+    return message("Pause or reset your current session first.");
+  }
 
-    if (!goal || !Number.isFinite(duration) ||
-        duration < 1 || duration > 180) {
-      alert("Enter a goal and a session between 1 and 180 minutes.");
-      return;
-    }
-
-    startFocus(goal, duration);
-  });
-
-function startFocus(goal, duration) {
-  if (sessionActive) return;
-
-  sessionGoal = goal;
-  remainingSeconds = duration * 60;
-  sessionStartTime = Date.now();
-  sessionActive = true;
-
-  document.getElementById("lockGoal").textContent = goal;
-  document.getElementById("lockMessage").textContent =
-    "Stay with your goal. You can do this one step at a time.";
-
-  document.getElementById("interruptPanel").classList.add("hidden");
-  document.getElementById("lockScreen").classList.remove("hidden");
-
+  selectedMinutes = minutes;
+  remainingSeconds = minutes * 60;
   updateTimerDisplay();
+}
 
-  timerInterval = setInterval(() => {
-    if (!sessionActive) return;
+function updateTimerDisplay() {
+
+  const mins = Math.floor(remainingSeconds/60);
+  const secs = remainingSeconds%60;
+
+  document.getElementById("timer").textContent =
+    String(mins).padStart(2,"0") + ":" +
+    String(secs).padStart(2,"0");
+}
+
+function startTimer() {
+
+  if (timerRunning) return;
+
+  if (remainingSeconds <= 0) resetTimer();
+
+  if (!startedAt) {
+    startedAt = new Date();
+    selectedFocusTask = document.getElementById("focusTask").value || null;
+  }
+
+  timerRunning = true;
+
+  document.getElementById("timerStatus").textContent =
+    "You're doing great. Stay focused! 🌸";
+
+  timerInterval = setInterval(async () => {
 
     remainingSeconds--;
     updateTimerDisplay();
 
     if (remainingSeconds <= 0) {
       clearInterval(timerInterval);
-      timerInterval = null;
+      timerRunning = false;
 
-      document.getElementById("lockMessage").textContent =
-        "Your planned focus time is over. You can finish your goal or choose what to do next.";
+      await saveSession(selectedMinutes);
 
-      document.getElementById("timer").textContent = "00:00";
+      startedAt = null;
+      selectedFocusTask = null;
+
+      remainingSeconds = selectedMinutes * 60;
+      updateTimerDisplay();
+
+      document.getElementById("timerStatus").textContent =
+        "Session completed! Amazing work! 🎉";
+
+      message("Focus session saved!");
+      await loadData();
     }
-  }, 1000);
+
+  },1000);
 }
 
-function updateTimerDisplay() {
-  const minutes = Math.floor(remainingSeconds / 60);
-  const seconds = remainingSeconds % 60;
+function pauseTimer() {
 
-  document.getElementById("timer").textContent =
-    String(minutes).padStart(2, "0") + ":" +
-    String(seconds).padStart(2, "0");
+  clearInterval(timerInterval);
+  timerRunning = false;
+
+  document.getElementById("timerStatus").textContent =
+    "Paused. Take your time.";
 }
 
-/* Goal completion explicitly ends the focus session. */
+async function resetTimer() {
 
-function completeGoal() {
-  if (!sessionActive) return;
+  clearInterval(timerInterval);
+  timerRunning = false;
+  startedAt = null;
+  selectedFocusTask = null;
+  remainingSeconds = selectedMinutes * 60;
 
-  const elapsed = Math.floor((Date.now() - sessionStartTime) / 60000);
-  data.minutes += Math.max(0, elapsed);
+  updateTimerDisplay();
 
-  saveData();
-  endFocus("Goal completed! Well done. 🌷");
+  document.getElementById("timerStatus").textContent =
+    "Timer reset.";
 }
 
-/* Interruption handling */
+async function saveSession(minutes) {
 
-function askImportance() {
-  document.getElementById("interruptPanel").classList.remove("hidden");
+  const {error} = await db.from("focus_sessions").insert({
 
-  document.getElementById("lockMessage").textContent =
-    "Before leaving, pause and decide whether this really needs your attention now.";
+    user_id:currentUser.id,
+    duration_minutes:minutes,
+    task_id:selectedFocusTask,
+    started_at:startedAt.toISOString(),
+    completed_at:new Date().toISOString()
+
+  });
+
+  if (error) message("Session could not be saved: " + error.message);
 }
 
-function confirmImportant() {
-  if (!sessionActive) return;
+// ======================================
+// 8. FOCUS TASK SELECTOR
+// ======================================
 
-  const elapsed = Math.floor((Date.now() - sessionStartTime) / 60000);
-  data.minutes += Math.max(0, elapsed);
+function renderFocusTasks() {
 
-  saveData();
-  endFocus("Focus unlocked because you confirmed the interruption was important.");
+  const select = document.getElementById("focusTask");
+
+  select.innerHTML =
+    '<option value="">General focus session</option>' +
+
+    tasks.filter(t => !t.completed).map(t => `
+      <option value="${t.id}">${escapeHTML(t.title)}</option>
+    `).join("");
 }
 
-function cancelInterruption() {
-  document.getElementById("interruptPanel").classList.add("hidden");
+// ======================================
+// 9. DISTRACTION PARKING LOT
+// ======================================
 
-  document.getElementById("lockMessage").textContent =
-    "Good choice. Let's return to your goal. 💗";
+async function addDistraction() {
+
+  const content = document.getElementById("distractionInput")
+    .value.trim();
+
+  if (!content) return message("Write something first.");
+
+  const {error} = await db.from("distractions").insert({
+
+    user_id:currentUser.id,
+    content
+
+  });
+
+  if (error) return message(error.message);
+
+  document.getElementById("distractionInput").value = "";
+
+  await loadData();
+  message("Thought parked successfully! 🌸");
 }
 
-/* Ask for a number only when the user chooses Call. */
+async function deleteDistraction(id) {
 
-function makeCall(event) {
-  event.preventDefault();
+  const {error} = await db.from("distractions")
+    .delete()
+    .eq("id",id);
 
-  if (!sessionActive) return false;
+  if (error) return message(error.message);
 
-  const number = prompt("Enter the phone number you want to call:");
+  await loadData();
+}
 
-  if (!number || !number.trim()) return false;
+function renderDistractions() {
 
-  const cleaned = number.trim();
+  const container = document.getElementById("distractionList");
 
-  if (!/^[+0-9() -]{5,25}$/.test(cleaned)) {
-    alert("Please enter a valid-looking phone number.");
-    return false;
+  if (!distractions.length) {
+    container.innerHTML =
+      '<div class="empty">Nothing parked here yet!</div>';
+    return;
   }
 
-  const link = document.getElementById("callLink");
-  link.href = "tel:" + cleaned.replace(/[() -]/g, "");
+  container.innerHTML = distractions.map(d => `
 
-  window.location.href = link.href;
-  return false;
+    <div class="task">
+
+      <div class="task-info">${escapeHTML(d.content)}</div>
+
+      <button class="danger"
+      onclick="deleteDistraction('${d.id}')">×</button>
+
+    </div>
+
+  `).join("");
 }
 
-function endFocus(message) {
-  sessionActive = false;
+// ======================================
+// 10. DATA SCIENCE & ANALYTICS
+// ======================================
 
-  if (timerInterval !== null) {
-    clearInterval(timerInterval);
-    timerInterval = null;
+function renderAnalytics() {
+
+  const completed = tasks.filter(t => t.completed).length;
+
+  const total = tasks.length;
+
+  const minutes = sessions.reduce(
+    (sum,s) => sum + Number(s.duration_minutes || 0),0
+  );
+
+  const average = sessions.length ?
+    Math.round(minutes/sessions.length) : 0;
+
+  const longest = sessions.length ?
+    Math.max(...sessions.map(s => Number(s.duration_minutes || 0))) : 0;
+
+  const rate = total ?
+    Math.round((completed/total)*100) : 0;
+
+  document.getElementById("analyticsSessions").textContent =
+    sessions.length;
+
+  document.getElementById("analyticsMinutes").textContent =
+    minutes;
+
+  document.getElementById("completionRate").textContent =
+    rate + "%";
+
+  document.getElementById("averageSession").textContent =
+    "Average session: " + average + " minutes";
+
+  document.getElementById("bestSession").textContent =
+    "Longest recorded session: " + longest + " minutes";
+
+  const high = tasks.filter(t => t.priority === "High").length;
+
+  document.getElementById("priorityInsight").textContent =
+    "High-priority tasks: " + high;
+
+  let suggestions = [];
+
+  if (!sessions.length) {
+    suggestions.push("Try your first focus session to start building your focus history.");
   }
 
-  document.getElementById("lockScreen").classList.add("hidden");
+  if (sessions.length && average < 25) {
+    suggestions.push("Your average session is under 25 minutes. Try experimenting with a 25-minute session.");
+  }
 
-  document.getElementById("interruptPanel").classList.add("hidden");
+  if (sessions.length && average >= 25) {
+    suggestions.push("You've been completing sessions of 25 minutes or more. Keep tracking what works.");
+  }
 
-  document.getElementById("lockMessage").textContent = message;
+  if (total && rate >= 70) {
+    suggestions.push("You've completed a large share of your recorded tasks. Keep up the consistency!");
+  }
+
+  if (total && rate < 70) {
+    suggestions.push("Try breaking pending tasks into smaller first steps.");
+  }
+
+  if (!total) {
+    suggestions.push("Add some tasks to begin tracking your progress.");
+  }
+
+  document.getElementById("suggestions").innerHTML =
+    suggestions.map(s => `<p>🌸 ${escapeHTML(s)}</p>`).join("");
+}
+
+// ======================================
+// 11. RENDER EVERYTHING
+// ======================================
+
+function renderAll() {
 
   renderTasks();
-  showPage("home");
+  renderDashboard();
+  renderFocusTasks();
+  renderDistractions();
+  renderAnalytics();
 }
 
-/* Initial render */
+// ======================================
+// 12. NAVIGATION
+// ======================================
 
-renderTasks();
-showPage("home");
+function showPage(page,button) {
+
+  document.querySelectorAll(".page").forEach(p => {
+    p.classList.add("hidden");
+  });
+
+  document.getElementById(page).classList.remove("hidden");
+
+  document.querySelectorAll("nav button").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  if (button) button.classList.add("active");
+}
+
+// ======================================
+// 13. AUTOMATIC LOGIN CHECK
+// ======================================
+
+async function checkSession() {
+
+  const {data,error} = await db.auth.getSession();
+
+  if (error) return message(error.message);
+
+  if (data.session) {
+
+    currentUser = data.session.user;
+    await initializeApp();
+
+  }
+
+}
+
+db.auth.onAuthStateChange((event,session) => {
+
+  if (event === "SIGNED_OUT") {
+
+    currentUser = null;
+    document.getElementById("appScreen").classList.add("hidden");
+    document.getElementById("authScreen").classList.remove("hidden");
+
+  }
+
+});
+
+checkSession();
+
 </script>
 
 </body>
