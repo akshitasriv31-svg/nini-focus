@@ -99,6 +99,7 @@ label {font-size:13px;font-weight:bold}
   <button onclick="showPage('focus',this)">Focus Room</button>
   <button onclick="showPage('distractions',this)">Parking Lot</button>
   <button onclick="showPage('insights',this)">Data Insights</button>
+  <button onclick="showPage('niniAI',this)">Nini AI ✨</button>
   <button class="secondary" onclick="signOut()">Log Out</button>
 </nav>
 
@@ -197,9 +198,45 @@ label {font-size:13px;font-weight:bold}
     <div id="distractionList"></div>
   </div>
 </section>
+  
+<section id="niniAI" class="page hidden">
+  <div class="card">
+    <h2>Meet Nini AI ✨</h2>
+    <p>Your personal focus companion. Talk through a task, plan your day, or get help getting started.</p>
+
+    <div id="niniChat"
+      style="height:380px;overflow-y:auto;background:#fff8fb;border:1px solid #f1dce6;border-radius:12px;padding:14px;margin:15px 0;">
+      <div class="task">
+        <div class="task-info">
+          <strong>🌸 Nini AI</strong>
+          <p>Hi! I'm Nini. What's on your mind today? We can break down a task, plan your day, or work through a focus problem together.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="niniTyping" class="small hidden">Nini is thinking...</div>
+
+    <label for="niniInput">Your message</label>
+    <textarea id="niniInput" rows="3"
+      placeholder="Tell Nini what's on your mind..."
+      onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendNiniMessage();}"></textarea>
+
+    <button id="niniSend" onclick="sendNiniMessage()">Send message ↑</button>
+    <button class="secondary" onclick="clearNiniChat()">Clear chat</button>
+  </div>
+
+  <div class="card">
+    <h3>Try asking Nini 💗</h3>
+    <button class="secondary" onclick="niniPrompt('Help me break down my most important pending task.')">Break down a task</button>
+    <button class="secondary" onclick="niniPrompt('Help me plan a realistic day.')">Plan my day</button>
+    <button class="secondary" onclick="niniPrompt('I am finding it difficult to get started. Help me take one small step.')">I can't get started</button>
+    <button class="secondary" onclick="niniPrompt('Help me understand my focus patterns.')">Understand my focus</button>
+  </div>
+</section>
+
 
 <section id="insights" class="page hidden">
-  <div class="card">
+  <div class="card"> 
     <h2>Your Focus Analytics 📊</h2>
     <p>Insights calculated from your recorded NiniFocus activity.</p>
     <div class="stat-grid">
